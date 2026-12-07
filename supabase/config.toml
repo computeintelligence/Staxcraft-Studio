@@ -1,0 +1,40 @@
+# Supabase project settings for the Edge Functions that replaced the Base44
+# backend. `verify_jwt = false` lets the functions receive both signed-in app
+# calls (the caller's JWT is validated in _shared/supabaseShim.ts and queries run
+# under RLS) and GitHub webhooks (validated by their shared secret).
+project_id = "rvrhhmmvzqxlzhqqxmao"
+
+[functions.aiBuilder]
+verify_jwt = false
+[functions.builderBuild]
+verify_jwt = false
+[functions.buildWebhook]
+verify_jwt = false
+[functions.bundleDiagnostics]
+verify_jwt = false
+[functions.desktopBuild]
+verify_jwt = false
+[functions."desktop-build-complete"]
+verify_jwt = false
+[functions.desktopBuildComplete]
+verify_jwt = false
+[functions.desktopSync]
+verify_jwt = false
+[functions.desktopWebhook]
+verify_jwt = false
+[functions.folderSource]
+verify_jwt = false
+[functions.githubSource]
+verify_jwt = false
+[functions.mobileBuildComplete]
+verify_jwt = false
+[functions."mobile-build-complete"]
+verify_jwt = false
+[functions.pipelineStatus]
+verify_jwt = false
+[functions.syncBuild]
+verify_jwt = false
+[functions.triggerBuild]
+verify_jwt = false
+[functions.zipBuild]
+verify_jwt = false

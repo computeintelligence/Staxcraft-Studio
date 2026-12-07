@@ -1,0 +1,67 @@
+{
+  "name": "GithubAccount",
+  "type": "object",
+  "properties": {
+    "login": {
+      "type": "string",
+      "description": "GitHub username the token belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name on the GitHub profile"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Profile picture shown in the compiler"
+    },
+    "token": {
+      "type": "string",
+      "description": "Personal access token used server-side only to read this user's repositories and branch archives"
+    }
+  },
+  "required": [
+    "login",
+    "token"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

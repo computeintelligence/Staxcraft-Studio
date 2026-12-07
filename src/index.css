@@ -1,0 +1,894 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* ---- glass design tokens ---- */
+    --page: 240 6% 92%;
+    --ink: 240 17% 6%;
+    --ink2: 240 7% 39%;
+    --ink3: 240 7% 63%;
+    --line: 240 30% 12% / 0.08;
+    --glass: 0 0% 100% / 0.24;
+    --glass2: 0 0% 100% / 0.48;
+    --muted-glass: 240 20% 25% / 0.05;
+    --popover-glass: 0 0% 100% / 0.86;
+    --glass-sheen: linear-gradient(158deg, rgba(255, 255, 255, 0.78) 0%, rgba(238, 234, 255, 0.34) 46%, rgba(246, 243, 255, 0.5) 100%);
+    --glass-sheen-soft: linear-gradient(160deg, rgba(255, 255, 255, 0.46) 0%, rgba(236, 231, 255, 0.12) 100%);
+    --btn: 240 17% 6%;
+    --btn-ink: 0 0% 100%;
+
+    --shell-gradient: linear-gradient(115deg, #ebe6ff 0%, #f4f2fb 28%, #fbf8ec 62%, #f1f1fb 100%);
+    --orb-1: rgba(168, 150, 255, 0.38);
+    --orb-2: rgba(255, 230, 150, 0.35);
+    --orb-3: rgba(150, 200, 255, 0.35);
+    --side-gradient: linear-gradient(180deg, rgba(214, 204, 255, 0.55), rgba(240, 238, 252, 0.4) 45%, rgba(255, 255, 255, 0.25));
+    --shell-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 24px 60px -24px rgba(70, 60, 140, 0.28),
+      0 2px 6px rgba(40, 30, 90, 0.05);
+    --ink-pill: linear-gradient(180deg, #7c5cff, #5b49dd);
+    --ink-pill-shadow: 0 10px 22px -12px rgba(91, 73, 221, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    --light-word: #9a9aa8;
+
+    /* ---- dashboard surfaces (Orizon-style floating app window) ---- */
+    --surface: 0 0% 100%;
+    --surface-2: 240 24% 97%;
+    --surface-line: 252 42% 40% / 0.13;
+    --side-surface: 0 0% 100%;
+    --app-shadow: 0 20px 48px -30px rgba(15, 23, 42, 0.18), 0 1px 3px rgba(15, 23, 42, 0.05);
+    --desk-bg: #f6f4fb;
+    --desk-glow-1: rgba(214, 200, 255, 0.55);
+    --desk-glow-2: rgba(200, 224, 255, 0.5);
+    --desk-glow-3: rgba(255, 209, 231, 0.42);
+    --tint-card: linear-gradient(160deg, #e9eeff 0%, #d8e2ff 100%);
+
+    /* ---- semantic tokens used by Tailwind / shadcn ---- */
+    --background: 0 0% 100%;
+    --foreground: 240 17% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 17% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 17% 6%;
+    --primary: 247 83% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 12% 96%;
+    --secondary-foreground: 240 17% 10%;
+    --muted: 240 12% 94%;
+    --muted-foreground: 240 7% 39%;
+    --accent: 247 83% 96%;
+    --accent-foreground: 247 62% 44%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 30% 12% / 0.09;
+    --input: 240 14% 86%;
+    --ring: 247 83% 65%;
+
+    --shell: 240 6% 92%;
+    --panel: 0 0% 100%;
+    --deep: 244 55% 13%;
+    --soft-1: 42 50% 95%;
+    --soft-2: 208 60% 96%;
+    --soft-3: 243 60% 97%;
+    --success: 160 84% 39%;
+    --warning: 32 92% 46%;
+
+    --chart-1: 247 83% 65%;
+    --chart-2: 190 70% 45%;
+    --chart-3: 42 80% 55%;
+    --chart-4: 280 60% 60%;
+    --chart-5: 152 55% 42%;
+
+    --radius: 1rem;
+
+    --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 247 83% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 240 5.9% 90%;
+    --sidebar-ring: 247 83% 65%;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --page: 240 16% 4%;
+    --ink: 240 22% 97%;
+    --ink2: 240 10% 73%;
+    --ink3: 240 8% 55%;
+    --line: 0 0% 100% / 0.1;
+    --glass: 240 13% 12% / 0.82;
+    --glass2: 240 12% 16% / 0.9;
+    --muted-glass: 0 0% 100% / 0.07;
+    --popover-glass: 240 12% 10% / 0.96;
+    --glass-sheen: linear-gradient(158deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.06) 100%);
+    --glass-sheen-soft: linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 100%);
+    --btn: 240 22% 96%;
+    --btn-ink: 240 17% 6%;
+
+    --shell-gradient: linear-gradient(115deg, #17142b 0%, #101018 40%, #16141a 100%);
+    --orb-1: rgba(110, 90, 230, 0.35);
+    --orb-2: rgba(200, 160, 70, 0.16);
+    --orb-3: rgba(70, 120, 220, 0.22);
+    --side-gradient: linear-gradient(180deg, rgba(120, 100, 230, 0.2), rgba(255, 255, 255, 0.02));
+    --shell-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+    --ink-pill: linear-gradient(180deg, #7559ff, #4f30d6);
+    --ink-pill-shadow: 0 12px 26px -12px rgba(79, 48, 214, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    --light-word: #7d7d8c;
+
+    /* ---- dashboard surfaces (Orizon-style floating app window) ---- */
+    --surface: 240 12% 9.5%;
+    --surface-2: 240 11% 14%;
+    --surface-line: 0 0% 100% / 0.11;
+    --side-surface: 240 15% 7%;
+    --app-shadow: 0 40px 90px -32px rgba(0, 0, 0, 0.85);
+    --desk-bg: #05040d;
+    --desk-glow-1: rgba(110, 88, 235, 0.3);
+    --desk-glow-2: rgba(60, 120, 230, 0.2);
+    --desk-glow-3: rgba(170, 90, 235, 0.18);
+    --tint-card: linear-gradient(160deg, #262048 0%, #15142a 100%);
+
+    --background: 240 10% 8%;
+    --foreground: 240 22% 96%;
+    --card: 240 10% 10%;
+    --card-foreground: 240 22% 96%;
+    --popover: 240 10% 9%;
+    --popover-foreground: 240 22% 96%;
+    --primary: 250 95% 71%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 8% 16%;
+    --secondary-foreground: 240 22% 96%;
+    --muted: 240 8% 16%;
+    --muted-foreground: 240 9% 68%;
+    --accent: 247 45% 24%;
+    --accent-foreground: 247 92% 88%;
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100% / 0.13;
+    --input: 240 8% 24%;
+    --ring: 247 100% 74%;
+
+    --shell: 240 14% 3%;
+    --panel: 240 10% 10%;
+    --deep: 240 14% 4%;
+    --soft-1: 240 8% 16%;
+    --soft-2: 240 9% 17%;
+    --soft-3: 247 18% 20%;
+    --success: 152 50% 48%;
+    --warning: 32 85% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: hsl(var(--page));
+    color: hsl(var(--ink));
+    @apply font-body;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    line-height: 1.12;
+    letter-spacing: -0.026em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: hsl(var(--ink3));
+  }
+
+  :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* ---- shell ---- */
+  .app-shell-bg {
+    background-image: var(--shell-gradient);
+    box-shadow: var(--shell-shadow);
+  }
+  .glass-side {
+    background-image: var(--side-gradient);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+  .glass-edge {
+    border: 1px solid hsl(var(--line));
+  }
+  .glass-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .orb-a {
+    width: 460px;
+    height: 460px;
+    background: var(--orb-1);
+    left: 18%;
+    top: -160px;
+  }
+  .orb-b {
+    width: 420px;
+    height: 420px;
+    background: var(--orb-2);
+    right: -60px;
+    top: -100px;
+  }
+  .orb-c {
+    width: 520px;
+    height: 380px;
+    background: var(--orb-3);
+    left: 38%;
+    bottom: -180px;
+  }
+
+  /* ---- every card / surface becomes frosted glass ---- */
+  .bg-surface {
+    background-color: hsl(var(--surface) / 0.46);
+    background-image: var(--glass-sheen);
+    -webkit-backdrop-filter: blur(28px) saturate(155%);
+    backdrop-filter: blur(28px) saturate(155%);
+  }
+  /* Dark mode lifts every surface off the page so cards never melt into it. */
+  .dark .bg-surface {
+    background-color: hsl(var(--surface) / 0.78);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .bg-surface-2 {
+    background-color: hsl(var(--surface-2) / 0.55);
+    background-image: var(--glass-sheen-soft);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+  .bg-card {
+    background-color: hsl(var(--glass));
+    background-image: var(--glass-sheen-soft);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  /* The app window itself: a soft lavender/blue wash the glass surfaces
+     refract, so the frosted cards read as glass instead of flat white. */
+  .app-canvas {
+    background-image:
+      radial-gradient(120% 70% at 0% 0%, rgba(221, 208, 255, 0.62), transparent 58%),
+      radial-gradient(92% 62% at 100% 2%, rgba(207, 228, 255, 0.55), transparent 60%),
+      radial-gradient(100% 72% at 78% 104%, rgba(255, 217, 236, 0.45), transparent 62%),
+      radial-gradient(80% 60% at 10% 108%, rgba(211, 246, 234, 0.4), transparent 60%),
+      linear-gradient(165deg, #fdfcff 0%, #f9f6ff 52%, #fdf9fc 100%);
+  }
+  .dark .app-canvas {
+    background-image:
+      radial-gradient(120% 72% at 0% 0%, rgba(124, 92, 255, 0.26), transparent 60%),
+      radial-gradient(92% 62% at 100% 2%, rgba(70, 130, 240, 0.18), transparent 62%),
+      linear-gradient(165deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.012) 100%);
+  }
+  .bg-muted {
+    background-color: hsl(var(--muted-glass));
+  }
+  .bg-popover {
+    background-color: hsl(var(--popover-glass));
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+
+  /* ---- hero atmosphere (light, Canva-style drifting gradient) ---- */
+  .hero-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.2;
+    mix-blend-mode: multiply;
+  }
+  .hero-blob {
+    will-change: transform;
+    animation: hero-drift 22s ease-in-out infinite;
+  }
+  .hero-blob-alt {
+    will-change: transform;
+    animation: hero-drift-alt 28s ease-in-out infinite;
+  }
+
+  /* ---- premium type scale ---- */
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.036em;
+    text-wrap: balance;
+  }
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  /* ---- pills ---- */
+  .ink-pill {
+    background-image: var(--ink-pill);
+    color: #fff;
+    border-radius: 999px;
+    box-shadow: var(--ink-pill-shadow);
+  }
+  .glass-pill {
+    background-color: hsl(var(--glass2));
+    border: 1px solid hsl(var(--line));
+    border-radius: 999px;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  /* Primary actions across the app read as solid ink pills (violet in dark). */
+  .bg-primary.text-primary-foreground,
+  .bg-primary.text-white {
+    background-image: var(--ink-pill);
+    border-radius: 999px;
+    box-shadow: var(--ink-pill-shadow);
+  }
+
+  /* ---- scroll panes ---- */
+  .slim-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--ink) / 0.18) transparent;
+  }
+  .slim-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .slim-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .slim-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: hsl(var(--ink) / 0.14);
+  }
+  .slim-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--ink) / 0.26);
+  }
+
+  /* ---- decorative ---- */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .fade-up {
+    animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ---- floating app window on a soft nebula desk ---- */
+  .app-desk {
+    background-color: var(--desk-bg);
+    background-image:
+      radial-gradient(900px 520px at 8% -6%, var(--desk-glow-1), transparent 62%),
+      radial-gradient(760px 480px at 92% 4%, var(--desk-glow-2), transparent 66%),
+      radial-gradient(820px 620px at 62% 112%, var(--desk-glow-3), transparent 62%);
+  }
+  .desk-stars {
+    background-image:
+      radial-gradient(1px 1px at 24px 36px, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 118px 92px, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 212px 164px, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+      radial-gradient(1px 1px at 306px 48px, rgba(255, 255, 255, 0.3) 50%, transparent 51%),
+      radial-gradient(1px 1px at 66px 244px, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 284px 296px, rgba(255, 255, 255, 0.35) 50%, transparent 51%);
+    background-size: 340px 340px;
+    opacity: 0;
+  }
+  .dark .desk-stars {
+    opacity: 0.55;
+  }
+  .tint-card {
+    background-image: var(--tint-card);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes device-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.device-float {
+  animation: device-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* GrapesJS block palette, themed to the app's glass surfaces. The editor ships
+   a dark default theme; these overrides keep the palette inside the light shell. */
+.builder-blocks .gjs-blocks-cs,
+.builder-blocks .gjs-blocks-c,
+.builder-blocks .gjs-block-categories,
+.builder-blocks .gjs-blocks-no-cat {
+  background: transparent;
+  color: hsl(var(--ink));
+}
+
+.builder-blocks .gjs-block-category .gjs-title {
+  padding: 7px 4px 4px;
+  border: 0;
+  background: transparent;
+  color: hsl(var(--ink3));
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.builder-blocks .gjs-block {
+  display: flex;
+  min-height: 0;
+  margin: 0 0 6px;
+  padding: 7px 8px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid hsl(var(--line));
+  border-radius: 10px;
+  background: hsl(var(--glass2));
+  color: hsl(var(--ink2));
+  box-shadow: none;
+}
+
+.builder-blocks .gjs-block:hover {
+  border-color: hsl(var(--primary) / 0.45);
+  color: hsl(var(--primary));
+}
+
+.builder-blocks .gjs-block-label {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.builder-blocks .gjs-block svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Visual builder workspace                                            */
+/* ------------------------------------------------------------------ */
+
+/* The canvas floats on the dotted desk; each device gets its own frame. */
+.builder-canvas {
+  /* We render our own left panel, so GrapesJS must not reserve space for its
+     default one (15% left, 40px top). */
+  --gjs-left-width: 0%;
+  --gjs-canvas-top: 0px;
+}
+
+.builder-canvas,
+.builder-canvas .gjs-editor,
+.builder-canvas .gjs-cv-canvas {
+  background: transparent !important;
+}
+
+.builder-canvas .gjs-cv-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+}
+
+.builder-canvas .gjs-cv-canvas-bg {
+  background-color: transparent !important;
+}
+
+/* Text formatting controls are rendered by the Design panel (TextToolbar), so
+   the floating copy GrapesJS mounts in the canvas hover layer stays hidden —
+   that layer is also what made the old toolbar unreachable. */
+.builder-canvas .gjs-rte-toolbar {
+  display: none !important;
+}
+
+.builder-canvas .gjs-frame-wrapper {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 64px -38px rgba(30, 20, 80, 0.6),
+    0 0 0 1px rgba(30, 20, 80, 0.06);
+  transition:
+    width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.builder-canvas[data-device='tablet'] .gjs-frame-wrapper {
+  border-radius: 26px;
+}
+
+.builder-canvas[data-device='mobile'] .gjs-frame-wrapper {
+  border-radius: 34px;
+  box-shadow:
+    0 0 0 7px #17171f,
+    0 0 0 8px rgba(255, 255, 255, 0.08),
+    0 36px 70px -34px rgba(20, 15, 60, 0.75);
+}
+
+/* GrapesJS ships a dark UI; these tokens pull it into the app's light glass. */
+.builder-inspector,
+.builder-selector,
+.builder-layers {
+  /* GrapesJS calls its panel-surface token "primary" (`gjs-one-bg`) and its
+     text token "secondary" (`gjs-two-color`). Mapping them the other way round
+     painted light text on a near-black panel — the unreadable labels. */
+  --gjs-primary-color: hsl(var(--surface));
+  --gjs-secondary-color: hsl(var(--ink2));
+  --gjs-font-color: hsl(var(--ink2));
+  --gjs-font-color-active: hsl(var(--ink));
+  --gjs-main-color: hsl(var(--surface));
+  --gjs-main-dark-color: hsl(var(--glass2));
+  --gjs-secondary-dark-color: transparent;
+  --gjs-main-light-color: transparent;
+  --gjs-secondary-light-color: hsl(var(--ink2));
+  --gjs-soft-light-color: hsl(var(--muted-glass));
+  --gjs-arrow-color: hsl(var(--ink2));
+  --gjs-main-font: inherit;
+  --gjs-font-size: 10.5px;
+  color: hsl(var(--ink2));
+  font-family: inherit;
+}
+
+.builder-inspector .gjs-sm-sector {
+  border: 0 !important;
+  margin-bottom: 6px;
+}
+
+.builder-inspector .gjs-sm-sector.gjs-sm-open {
+  border-bottom: 0 !important;
+}
+
+.builder-inspector .gjs-sm-sector-title {
+  display: flex;
+  align-items: center;
+  padding: 7px 9px !important;
+  border: 1px solid hsl(var(--line)) !important;
+  border-radius: 10px;
+  background: hsl(var(--glass2)) !important;
+  color: hsl(var(--ink2)) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.builder-inspector .gjs-sm-sector-title:hover {
+  color: hsl(var(--ink)) !important;
+}
+
+.builder-inspector .gjs-sm-sector-caret {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+}
+
+.builder-inspector .gjs-sm-properties {
+  margin-top: -3px;
+  padding: 8px 3px !important;
+  border: 1px solid hsl(var(--line));
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: hsl(var(--glass));
+}
+
+.builder-inspector .gjs-sm-property {
+  margin-bottom: 4px !important;
+  padding: 0 4px !important;
+}
+
+.builder-inspector .gjs-sm-label {
+  margin: 4px 4px 2px 2px !important;
+  color: hsl(var(--ink2)) !important;
+  font-size: 10px !important;
+  font-weight: 600;
+}
+
+.builder-inspector .gjs-sm-field,
+.builder-inspector .gjs-sm-field.gjs-sm-color,
+.builder-inspector .gjs-sm-field.gjs-sm-input,
+.builder-inspector .gjs-sm-field.gjs-sm-integer,
+.builder-inspector .gjs-sm-field.gjs-sm-select,
+.builder-inspector .gjs-sm-field.gjs-sm-list,
+.builder-inspector .gjs-field {
+  min-height: 26px;
+  border: 1px solid hsl(var(--line)) !important;
+  border-radius: 8px !important;
+  background: hsl(var(--glass2)) !important;
+  box-shadow: none !important;
+  color: hsl(var(--ink)) !important;
+}
+
+.builder-inspector .gjs-sm-field input,
+.builder-inspector .gjs-sm-field select,
+.builder-inspector .gjs-field input,
+.builder-inspector .gjs-field select {
+  color: hsl(var(--ink)) !important;
+  font-size: 10.5px !important;
+}
+
+.builder-inspector .gjs-sm-field select option,
+.builder-inspector .gjs-field select option {
+  background: #ffffff;
+  color: #0f0f1a;
+}
+
+.builder-inspector .gjs-sm-field .gjs-sm-unit {
+  color: hsl(var(--ink2)) !important;
+  font-size: 9px;
+}
+
+.builder-inspector .gjs-sm-composite {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.builder-inspector .gjs-sm-btn {
+  border-radius: 8px !important;
+  background: hsl(var(--glass2)) !important;
+  box-shadow: none !important;
+  color: hsl(var(--ink2)) !important;
+}
+
+.builder-inspector .gjs-sm-header {
+  color: hsl(var(--ink3)) !important;
+  font-size: 10px;
+}
+
+/* Layers */
+.builder-layers .gjs-layer {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.builder-layers .gjs-layer-item {
+  padding: 4px 6px !important;
+  border-bottom: 0 !important;
+  border-radius: 8px;
+  background: transparent !important;
+  color: hsl(var(--ink2));
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.builder-layers .gjs-layer-item:hover {
+  background: hsl(var(--muted-glass)) !important;
+}
+
+.builder-layers .gjs-layer.gjs-selected > .gjs-layer-item {
+  background: hsl(var(--primary) / 0.12) !important;
+  color: hsl(var(--primary)) !important;
+}
+
+.builder-layers .gjs-layer-name {
+  font-weight: 600;
+}
+
+.builder-layers .gjs-layer-title-inn {
+  gap: 4px;
+}
+
+.builder-layers .gjs-layer-caret,
+.builder-layers .gjs-layer-vis,
+.builder-layers .gjs-layer-move,
+.builder-layers .gjs-layer__icon {
+  color: hsl(var(--ink3));
+}
+
+.builder-layers .gjs-layer__icon svg,
+.builder-layers .gjs-layer-caret svg,
+.builder-layers .gjs-layer-vis svg,
+.builder-layers .gjs-layer-move svg {
+  fill: currentColor;
+}
+
+.builder-layers .gjs-layer-children {
+  margin-left: 8px;
+  border-left: 1px solid hsl(var(--line));
+}
+
+/* Selector (class) tags */
+.builder-selector .gjs-clm-tags {
+  padding: 4px 2px 6px !important;
+}
+
+.builder-selector .gjs-clm-tags #gjs-clm-sel,
+.builder-selector .gjs-clm-tags #gjs-clm-sel-id {
+  float: none;
+  margin: 0 0 5px;
+  color: hsl(var(--ink2));
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.builder-selector .gjs-clm-tag {
+  margin: 0 4px 4px 0;
+  padding: 4px 7px;
+  border: 1px solid hsl(var(--line));
+  border-radius: 999px;
+  background: hsl(var(--glass2));
+  color: hsl(var(--ink2));
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.builder-selector .gjs-clm-tag.gjs-clm-tag-status {
+  border-color: hsl(var(--primary) / 0.35);
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+}
+
+.builder-selector .gjs-clm-tag-close svg {
+  fill: currentColor;
+}
+
+.builder-selector .gjs-clm-tags-btn {
+  border: 1px solid hsl(var(--line));
+  border-radius: 8px;
+  background: hsl(var(--glass2));
+  color: hsl(var(--ink2));
+}
+
+.builder-selector .gjs-clm-tags-btn svg {
+  fill: currentColor;
+}
+
+/* ------------------------------------------------------------------ */
+/* Builder motion                                                      */
+/* ------------------------------------------------------------------ */
+
+/* One easing curve for the whole workspace, so panels, palette cards and
+   drop markers read as the same surface moving rather than separate widgets.
+   Everything here is decoration: prefers-reduced-motion (above) disables it. */
+@keyframes builder-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes builder-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes builder-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* A tab's content fades up whenever it is shown (display:none restarts it). */
+.builder-panel {
+  animation: builder-panel-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The inspector's React controls re-enter when the selection changes. */
+.builder-reveal {
+  animation: builder-fade-in 0.22s ease both;
+}
+
+.builder-scrim {
+  animation: builder-fade-in 0.2s ease both;
+}
+
+/* Drag & drop markers are themed inside the canvas frame (CANVAS_FRAME_STYLE),
+   because GrapesJS renders them in the frame's own document. */
+
+/* Layers glide on hover and settle into place when selected. */
+.builder-layers .gjs-layer-item {
+  transition: background 0.16s ease, color 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.builder-layers .gjs-layer-item:hover {
+  transform: translateX(2px);
+}
+
+.builder-layers .gjs-layer.gjs-selected > .gjs-layer-item {
+  animation: builder-pop-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Style sectors unfold instead of snapping open. */
+.builder-inspector .gjs-sm-open .gjs-sm-properties {
+  animation: builder-panel-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top center;
+}
+
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -3.5%, 0) scale(1.07);
+  }
+}
+
+@keyframes hero-drift-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-3%, 3.5%, 0) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob,
+  .hero-blob-alt {
+    animation: none;
+  }
+}

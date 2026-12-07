@@ -1,0 +1,148 @@
+{
+  "name": "DesktopBuild",
+  "type": "object",
+  "properties": {
+    "app_name": {
+      "type": "string",
+      "description": "Product name shown in the installer and window title"
+    },
+    "target_url": {
+      "type": "string",
+      "description": "Website wrapped by the desktop app, or a placeholder for codebase builds"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow"
+      ],
+      "description": "Operating system this build packages"
+    },
+    "build_type": {
+      "type": "string",
+      "enum": [
+        "url",
+        "zip"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "url",
+      "description": "A live website wrapper or an offline bundle compiled from an uploaded archive"
+    },
+    "source_zip_url": {
+      "type": "string",
+      "description": "Archive the desktop runner unpacks into the app when build_type is zip"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "Codebase project this build belongs to"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Square artwork used as the installer and window icon"
+    },
+    "splash_screen_url": {
+      "type": "string",
+      "description": "Portrait artwork shown while the desktop app starts"
+    },
+    "permissions": {
+      "type": "array",
+      "description": "Capabilities this installer declares and asks for at runtime",
+      "items": {
+        "type": "string",
+        "enum": [
+          "push",
+          "camera",
+          "microphone",
+          "location",
+          "photos"
+        ]
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "building",
+        "success",
+        "failed"
+      ],
+      "default": "queued",
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "artifact_url": {
+      "type": "string",
+      "description": "GitHub release download link for the installer"
+    },
+    "file_name": {
+      "type": "string",
+      "description": "Name of the published installer file"
+    },
+    "release_tag": {
+      "type": "string",
+      "description": "GitHub release that holds this installer"
+    },
+    "message": {
+      "type": "string",
+      "description": "Failure reason or short progress note"
+    }
+  },
+  "required": [
+    "app_name",
+    "platform"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

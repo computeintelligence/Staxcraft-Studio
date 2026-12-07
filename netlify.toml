@@ -1,0 +1,77 @@
+# Netlify deployment for MyApps Converter.
+#
+# The app is a browser-only Vite single-page app: data, storage and the build
+# functions all live in the hosted Supabase project, called straight from the
+# browser. There is no Netlify Function or server to deploy.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node 20.19+ or 22.12+; 22 matches the version the app is
+  # developed against.
+  NODE_VERSION = "22"
+  # Vite inlines VITE_* values into the client bundle at build time, so these
+  # two public values always appear in dist/. They are public by design (the
+  # Supabase URL and its publishable/anon key ship to every browser), but if
+  # they are flagged "Contains secret values" in this site's environment
+  # variables Netlify's secret scanning finds them in the build output and fails
+  # the deploy with "Exposed secrets detected" (exit code 2). Skip scanning for
+  # exactly these public keys; never add a genuinely secret key here.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY,VITE_SUPABASE_ANON_KEY"
+
+# Visual-builder completion callbacks. The canonical endpoints are Supabase Edge
+# Functions; these rewrites let a runner configured with the documented
+# /api/webhooks/* paths reach them on a Netlify deployment too. Update the
+# project ref here if the Supabase project ever moves.
+[[redirects]]
+  from = "/api/webhooks/mobile-build-complete"
+  to = "https://rvrhhmmvzqxlzhqqxmao.supabase.co/functions/v1/mobile-build-complete"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/webhooks/desktop-build-complete"
+  to = "https://rvrhhmmvzqxlzhqqxmao.supabase.co/functions/v1/desktop-build-complete"
+  status = 200
+  force = true
+
+# Multi-tenant runtime gateway and custom-domain REST API (Supabase Edge Functions).
+[[redirects]]
+  from = "/api/v1/runtime/*"
+  to = "https://rvrhhmmvzqxlzhqqxmao.supabase.co/functions/v1/runtime/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/v1/apps/:appId/domains/*"
+  to = "https://rvrhhmmvzqxlzhqqxmao.supabase.co/functions/v1/appDomains/api/v1/apps/:appId/domains/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/v1/apps/:appId/domains"
+  to = "https://rvrhhmmvzqxlzhqqxmao.supabase.co/functions/v1/appDomains/api/v1/apps/:appId/domains"
+  status = 200
+  force = true
+
+# Single-page app: React Router owns every path, so serve index.html for deep
+# links instead of letting Netlify 404 on a refresh at e.g. /builds/:id.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Vite fingerprints files in /assets, so they never change under one name.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Required build variables (set in Netlify: Site configuration > Environment
+# variables, not in this file):
+#   VITE_SUPABASE_URL              - Supabase project URL
+#   VITE_SUPABASE_PUBLISHABLE_KEY  - public publishable/anon key (VITE_SUPABASE_ANON_KEY also works)
+# Vite inlines them at build time. Both are public values, but they still belong
+# in Netlify's environment settings rather than in git.

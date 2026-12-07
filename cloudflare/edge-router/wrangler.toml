@@ -1,0 +1,24 @@
+name = "yourbuilder-edge-router"
+main = "index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+API_BASE_URL = "https://rvrhhmmvzqxlzhqqxmao.supabase.co/functions/v1/runtime"
+
+[[kv_namespaces]]
+binding = "KV_DOMAINS"
+id = "77b1d761bb2c45ee987219bdf7e3d56f"
+
+# R2 is not enabled on this account yet. Uncomment after enabling R2 in the
+# dashboard (Workers & Pages > R2 > Enable) and creating the bucket:
+#   npx wrangler r2 bucket create yourbuilder-builds
+# [[r2_buckets]]
+# binding = "R2_BUILDS"
+# bucket_name = "yourbuilder-builds"
+
+# Workers for Platforms (dispatch namespace) requires the paid Workers for
+# Platforms add-on. Uncomment after purchasing it and creating the namespace:
+#   npx wrangler dispatch-namespace create yourbuilder-apps
+# [[dispatch_namespaces]]
+# binding = "DISPATCHER"
+# namespace = "yourbuilder-apps"

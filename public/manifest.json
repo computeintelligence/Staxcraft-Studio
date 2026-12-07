@@ -1,0 +1,29 @@
+{
+  "name": "staxcraft studio",
+  "short_name": "staxcraft",
+  "description": "Turn your website into a native Android and iOS app.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F2FB",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "/brand/staxcraft-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/staxcraft-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/staxcraft-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

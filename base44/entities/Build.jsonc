@@ -1,0 +1,119 @@
+{
+  "name": "Build",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "The app this build belongs to"
+    },
+    "app_name": {
+      "type": "string",
+      "description": "Snapshot of the app name at build time"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "android",
+        "android_tv",
+        "ios"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "building",
+        "success",
+        "failed"
+      ],
+      "default": "queued",
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "version_name": {
+      "type": "string",
+      "description": "Version this build was compiled with, e.g. 1.0.2"
+    },
+    "version_code": {
+      "type": "number",
+      "description": "Numeric build number this build was compiled with"
+    },
+    "build_logs": {
+      "type": "array",
+      "description": "Step by step progress of the compilation pipeline",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "artifact_url": {
+      "type": "string",
+      "description": "Download link for the compiled .apk / .aab / .ipa held in storage"
+    }
+  },
+  "required": [
+    "project_id",
+    "platform"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

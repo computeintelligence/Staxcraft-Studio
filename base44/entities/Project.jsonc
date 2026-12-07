@@ -1,0 +1,237 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "app_name": {
+      "type": "string",
+      "description": "The name shown under the app icon on a phone"
+    },
+    "website_url": {
+      "type": "string",
+      "description": "Full URL of the website wrapped into the app"
+    },
+    "package_name": {
+      "type": "string",
+      "description": "Android application ID / iOS bundle identifier, e.g. com.company.app"
+    },
+    "theme_color": {
+      "type": "string",
+      "default": "#4F46E5",
+      "description": "Primary brand colour used for the header, tabs and splash background"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Square app icon"
+    },
+    "splash_screen_url": {
+      "type": "string",
+      "description": "Portrait launch screen image for Android and iOS phones"
+    },
+    "desktop_splash_screen_url": {
+      "type": "string",
+      "description": "Landscape launch screen image used only by Windows, macOS and Linux installers"
+    },
+    "tv_splash_screen_url": {
+      "type": "string",
+      "description": "Landscape launch screen image used only by the Android TV build"
+    },
+    "platforms": {
+      "type": "array",
+      "description": "Platforms enabled for this app",
+      "items": {
+        "type": "string",
+        "enum": [
+          "android",
+          "android_tv",
+          "ios"
+        ]
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "description": "Capabilities this app declares to the operating system and asks for at runtime",
+      "items": {
+        "type": "string",
+        "enum": [
+          "push",
+          "camera",
+          "microphone",
+          "location",
+          "photos"
+        ]
+      }
+    },
+    "nav_items": {
+      "type": "array",
+      "description": "Bottom navigation tabs",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "version_name": {
+      "type": "string",
+      "default": "1.0.0",
+      "description": "Version the next build will carry, e.g. 1.0.3"
+    },
+    "version_code": {
+      "type": "number",
+      "default": 1,
+      "description": "Numeric build number Android requires to increase with every update"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "url",
+        "zip_codebase"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "url",
+      "description": "Where the app's content comes from: a live website or an uploaded codebase archive"
+    },
+    "source_zip_url": {
+      "type": "string",
+      "description": "Public archive URL of the uploaded codebase, used by the compiler runners"
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "online_url",
+        "offline_local_bundle"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "online_url",
+      "description": "Online apps load a live URL; offline apps ship their assets inside the binary"
+    },
+    "sync_endpoint": {
+      "type": "string",
+      "description": "Optional HTTPS endpoint the bundled app sends queued changes to when a connection is available"
+    },
+    "supabase_url": {
+      "type": "string",
+      "description": "Supabase project URL embedded in the compiled app, e.g. https://project.supabase.co"
+    },
+    "supabase_anon_key": {
+      "type": "string",
+      "description": "Sealed copy of the public anon key used to connect the app to Supabase; never stored in plain text"
+    },
+    "mobile_build_status": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "building",
+        "completed",
+        "failed"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "idle",
+      "description": "Roll-up of every Android, Android TV and iOS compilation for this app"
+    },
+    "desktop_build_status": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "building",
+        "completed",
+        "failed"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "idle",
+      "description": "Roll-up of every Windows, macOS and Linux compilation for this app"
+    },
+    "build_artifacts": {
+      "type": "object",
+      "description": "Download links for the finished binaries, keyed by platform",
+      "properties": {
+        "android": {
+          "type": "string"
+        },
+        "android_tv": {
+          "type": "string"
+        },
+        "ios": {
+          "type": "string"
+        },
+        "windows": {
+          "type": "string"
+        },
+        "macos": {
+          "type": "string"
+        },
+        "linux": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "app_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

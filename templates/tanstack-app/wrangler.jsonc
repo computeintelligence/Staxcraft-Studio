@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tanstack-app",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  // Tenant context normally arrives as X-App-Id / X-Api-Base-Url headers from the
+  // edge router. These are only the local-development fallbacks.
+  "vars": { "APP_ID": "", "API_BASE_URL": "" }
+}

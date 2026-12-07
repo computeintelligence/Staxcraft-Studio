@@ -1,0 +1,7 @@
+node_modules
+dist
+src/routeTree.gen.ts
+.dev.vars
+
+.tanstack
+tsconfig.tsbuildinfo
