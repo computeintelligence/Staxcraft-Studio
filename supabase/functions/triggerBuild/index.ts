@@ -8,6 +8,7 @@ import { bumpVersion, versionOf } from '../_shared/versions.ts';
 import { watermarkForUser } from '../_shared/watermark.ts';
 import { permissionsFor } from '../_shared/permissions.ts';
 import { normalizeNavItems } from '../_shared/navItems.ts';
+import { refreshSourceArchiveUrl } from '../_shared/sourceArchive.ts';
 
 const URL_RE = /^https?:\/\/(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?::\d{2,5})?(?:[/?#]\S*)?$/i;
 
@@ -43,6 +44,13 @@ async function handler(req) {
     }
     if (!Array.isArray(project.platforms) || !project.platforms.includes(platform)) {
       return Response.json({ error: `This app is not enabled for ${platformLabel(platform)}.` }, { status: 400 });
+    }
+
+    // An uploaded archive is stored behind a signed link that expires, so a
+    // rebuild days later would hand the runner a dead URL. Re-sign it now.
+    const sourceZipUrl = isZip ? await refreshSourceArchiveUrl(project.source_zip_url) : '';
+    if (isZip && sourceZipUrl && sourceZipUrl !== project.source_zip_url) {
+      await base44.entities.Project.update(project.id, { source_zip_url: sourceZipUrl }).catch(() => null);
     }
 
     // One in-flight build per app keeps the shared runner queue sane.
@@ -151,7 +159,7 @@ async function handler(req) {
           // GitHub allows at most 10 top-level payload keys. Keep the fields
           // used by existing workflows flat and nest the complete app config.
           client_payload: {
-            ...(isZip ? { build_type: 'zip', zip_url: project.source_zip_url } : {}),
+            ...(isZip ? { build_type: 'zip', zip_url: sourceZipUrl } : {}),
             app_name: config.app_name,
             website_url: config.website_url,
             package_name: config.package_name,
