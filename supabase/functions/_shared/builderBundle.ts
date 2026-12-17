@@ -22,16 +22,26 @@ const PAGES_ROUTER = String.raw`
     var value = String(path || '/').replace(/\/+$/, '');
     return value || '/';
   }
+  /** "/Store/", "#store" and "store" all name the page at "store". */
+  function key(value) {
+    return String(value || '').replace(/^#/, '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  }
   function pageAt(path) {
-    var wanted = clean(path).toLowerCase();
+    var wanted = key(path);
+    if (!wanted) return null;
     for (var index = 0; index < pages.length; index++) {
-      if (clean('/' + String(pages[index].path || '')).toLowerCase() === wanted) return pages[index];
+      if (key(pages[index].path) === wanted) return pages[index];
     }
     return null;
   }
   function show(page) {
     host.innerHTML = page ? page.html : home.html;
     style.textContent = page && page.css ? page.css : home.css;
+  }
+  function go(path, search, hash) {
+    window.history.pushState({}, '', path + (search || '') + (hash || ''));
+    render();
+    window.scrollTo(0, 0);
   }
   function render() {
     var pathname = window.location.pathname;
@@ -44,15 +54,23 @@ const PAGES_ROUTER = String.raw`
     if (!node || node.nodeType !== 1) return;
     if (node.target && node.target !== '_self') return;
     var href = node.getAttribute('href') || '';
-    if (href.charAt(0) !== '/' || href.charAt(1) === '/') return;
+    if (!href || href.slice(0, 2) === '//') return;
+    // "#services" opens the page at /services, exactly like the published site.
+    // An anchor with no page behind it still scrolls the page it is on.
+    if (href.charAt(0) === '#') {
+      var anchored = pageAt(href);
+      if (!anchored) return;
+      event.preventDefault();
+      go('/' + String(anchored.path || '').replace(/^\/+/, ''));
+      return;
+    }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return;
     var url;
     try { url = new URL(href, window.location.origin); } catch (error) { return; }
     var page = pageAt(url.pathname);
     if (!page && clean(url.pathname) !== '/') return;
     event.preventDefault();
-    window.history.pushState({}, '', url.pathname + url.search + url.hash);
-    render();
-    window.scrollTo(0, 0);
+    go(url.pathname, url.search, url.hash);
   }, true);
   window.addEventListener('popstate', render);
   render();
