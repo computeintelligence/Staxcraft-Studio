@@ -3,6 +3,7 @@ import { ANDROID_TV_STEP } from './androidTvWrapper.ts';
 import { MOBILE_BROWSER_STEP } from './mobileBrowser.ts';
 import { PERMISSIONS_STEP } from './permissions.ts';
 import { BOTTOM_NAV_STEP } from './bottomNav.ts';
+import { OFFLINE_PAGE_STEP } from './offlinePage.ts';
 import { IOS_SIGNING_JOB, iosSigningPresent } from './iosSigning.ts';
 export { MOBILE_ZIP_STEP } from './mobileLocalOrigin.ts';
 export { ANDROID_TV_STEP } from './androidTvWrapper.ts';
@@ -414,7 +415,7 @@ function upgradeLocalOriginSteps(text: string) {
   const before = source;
   // Remove managed bundle/verification steps before reinserting the current pair.
   source = source.replace(
-    /^ {6}- name: (?:Bundle the uploaded codebase for offline use|Verify the local bundle server|Add the Android TV wrapper|Keep links and downloads inside the app|Apply the app permissions|Add the bottom navigation tabs)\r?\n[\s\S]*?(?=^ {6}- name:|^ {2}[\w-]+:|(?![\s\S]))/gm,
+    /^ {6}- name: (?:Bundle the uploaded codebase for offline use|Verify the local bundle server|Add the Android TV wrapper|Keep links and downloads inside the app|Apply the app permissions|Add the bottom navigation tabs|Add the offline retry page)\r?\n[\s\S]*?(?=^ {6}- name:|^ {2}[\w-]+:|(?![\s\S]))/gm,
     ''
   );
   // The in-app browser is installed into the native wrapper on every build, so
@@ -423,7 +424,7 @@ function upgradeLocalOriginSteps(text: string) {
   if (source.includes(androidAnchor)) {
     source = source.replace(
       androidAnchor,
-      () => `${MOBILE_ZIP_STEP}\n\n${ANDROID_TV_STEP}\n\n${MOBILE_BROWSER_STEP}\n\n${PERMISSIONS_STEP}\n\n${BOTTOM_NAV_STEP}\n\n${androidAnchor}`
+      () => `${MOBILE_ZIP_STEP}\n\n${ANDROID_TV_STEP}\n\n${MOBILE_BROWSER_STEP}\n\n${PERMISSIONS_STEP}\n\n${BOTTOM_NAV_STEP}\n\n${OFFLINE_PAGE_STEP}\n\n${androidAnchor}`
     );
   }
   // Apple signing is maintained by the compiler: the legacy notice-only job is
@@ -435,7 +436,7 @@ function upgradeLocalOriginSteps(text: string) {
   if (iosCompile) {
     source = source.replace(
       iosCompile[0],
-      () => `${MOBILE_ZIP_STEP}\n\n${MOBILE_BROWSER_STEP}\n\n${PERMISSIONS_STEP}\n\n${BOTTOM_NAV_STEP}\n\n${iosCompile[0]}`
+      () => `${MOBILE_ZIP_STEP}\n\n${MOBILE_BROWSER_STEP}\n\n${PERMISSIONS_STEP}\n\n${BOTTOM_NAV_STEP}\n\n${OFFLINE_PAGE_STEP}\n\n${iosCompile[0]}`
     );
   }
   const runName = 'run-name: "MyApps ${{ github.event.client_payload.build_id }} (${{ github.event.client_payload.platform }})"';
