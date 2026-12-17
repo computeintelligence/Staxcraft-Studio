@@ -320,11 +320,12 @@ export default function PublishedSite() {
   const subPath = String(params['*'] || '').replace(/^\/+|\/+$/g, '');
 
   const pages = useMemo(() => (project ? pagesFromProject(project) : []), [project]);
+  const wantedPath = subPath.toLowerCase();
   const activePage = useMemo(
-    () => pages.find((page) => page.path && page.path === subPath) || pages[0] || null,
-    [pages, subPath]
+    () => pages.find((page) => page.path && page.path.toLowerCase() === wantedPath) || pages[0] || null,
+    [pages, wantedPath]
   );
-  const isPagePath = pages.some((page) => page.path && page.path === subPath);
+  const isPagePath = pages.some((page) => page.path && page.path.toLowerCase() === wantedPath);
 
   useEffect(() => {
     let alive = true;

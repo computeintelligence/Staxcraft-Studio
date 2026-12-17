@@ -11,13 +11,17 @@ export function normalizeHref(value) {
   const raw = String(value || '').trim();
   if (!raw) return '';
   if (ABSOLUTE.test(raw)) return raw;
-  const path = raw
+  // A query or an anchor stays attached to the path it belongs to.
+  const [, rawPath = '', suffix = ''] = raw.match(/^([^?#]*)([?#].*)?$/) || [];
+  const path = rawPath
     .replace(/^\/+/, '')
     .toLowerCase()
     .replace(/[^a-z0-9/-]+/g, '-')
+    .replace(/\/{2,}/g, '/')
     .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return path ? `/${path}` : '';
+    .replace(/^-+|-+$/g, '')
+    .replace(/\/+$/, '');
+  return path ? `/${path}${suffix}` : '';
 }
 
 /**

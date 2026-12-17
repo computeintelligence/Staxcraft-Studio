@@ -7,8 +7,6 @@
  * Projects created before pages existed simply report one "Home" page built
  * from `compiled_html`, so nothing needs migrating.
  */
-import { slugify } from '@/lib/builderProjects';
-
 export const HOME_PAGE_ID = 'page-home';
 
 export function pagesFromProject(project) {
@@ -39,9 +37,30 @@ export function activePageFromProject(project, pages) {
   return (pages || pagesFromProject(project)).find((page) => page.id === stored) || (pages || pagesFromProject(project))[0];
 }
 
+const segmentSlug = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 56);
+
+/**
+ * "Store" -> "store", "store/products" -> "store/products". Every segment is
+ * cleaned on its own, so a page can live at a path of any depth.
+ */
+export function pagePath(value) {
+  return String(value || '')
+    .split('/')
+    .map(segmentSlug)
+    .filter(Boolean)
+    .join('/');
+}
+
 /** A page address that no other page is using. */
 export function uniquePagePath(pages, name, currentId) {
-  const base = slugify(name || 'page');
+  const base = pagePath(name) || 'page';
   const taken = new Set(
     (pages || [])
       .filter((page) => page.id !== currentId && page.path)

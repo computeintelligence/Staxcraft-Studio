@@ -29,7 +29,9 @@ export default function BuilderPagesPanel({ pages, activePageId, slug, onOpen, o
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 px-3 pb-2">
         <p className="text-[10.5px] leading-relaxed text-ink-3">
-          Every page gets its own address. Link to one by typing its name in the link editor.
+          Every page gets its own address. Link to one by typing its name in the link editor — a page can sit
+          at any depth, such as <span className="font-mono text-ink-2">store</span> or{' '}
+          <span className="font-mono text-ink-2">store/products</span>.
         </p>
       </div>
 
