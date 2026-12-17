@@ -13,6 +13,7 @@ import { sealCredential } from '../_shared/credentialVault.ts';
 import { watermarkForUser } from '../_shared/watermark.ts';
 import { normalizePermissions, permissionsFor } from '../_shared/permissions.ts';
 import { normalizeNavItems } from '../_shared/navItems.ts';
+import { refreshSourceArchiveUrl } from '../_shared/sourceArchive.ts';
 
 const NAME_RE = /^[\w .&()'+-]{2,60}$/;
 const ZIP_URL_RE = /^https:\/\/\S+\.zip(\?\S*)?$/i;
@@ -67,7 +68,7 @@ async function handler(req) {
 
     const body = await req.json().catch(() => ({}));
     const appName = String(body.app_name || '').trim().replace(/\s+/g, ' ');
-    const zipUrl = String(body.zip_url || '').trim();
+    let zipUrl = String(body.zip_url || '').trim();
     // Optional: the live site the compiled app calls for API requests and sign-in.
     const websiteUrlRaw = String(body.website_url || '').trim();
     const websiteUrl = normalizeSiteUrl(websiteUrlRaw);
@@ -124,6 +125,10 @@ async function handler(req) {
     if (mobilePlatforms.length === 0 && desktopPlatforms.length === 0) {
       return fail('Choose at least one platform to compile.');
     }
+
+    // Uploaded archives live behind a signed link that expires; re-sign it so
+    // the runner never downloads a dead URL, and store the usable link.
+    zipUrl = await refreshSourceArchiveUrl(zipUrl);
 
     const slug = appName.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'app';
     const packageName = `com.myapps.${slug}`;
