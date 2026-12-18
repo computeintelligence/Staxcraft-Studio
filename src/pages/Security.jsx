@@ -5,40 +5,14 @@ import { base44 } from '@/api/base44Client';
 import githubInvoke from '@/lib/githubRepos';
 import GithubConnectCard from '@/components/codebase/GithubConnectCard';
 import IconTile from '@/components/IconTile';
-import StatusPill from '@/components/StatusPill';
 import MiniStatCard from '@/components/dashboard/MiniStatCard';
+import AlertTable from '@/components/security/AlertTable';
+import ScanStateGuide from '@/components/security/ScanStateGuide';
+import { TOKEN_STATES } from '@/components/security/scanGuidance';
 import { cn } from '@/lib/utils';
 
 const SELECT_CLASS =
   'mt-1.5 w-full rounded-xl border border-input bg-background px-3 py-2.5 text-[13px] font-medium outline-none focus:ring-2 focus:ring-ring/40 disabled:opacity-60';
-
-const SEVERITIES = ['critical', 'high', 'medium', 'low'];
-
-/** Severity keeps its own colour scale: it is not a build state. */
-const SEVERITY_CLASS = {
-  critical: 'border-destructive/25 bg-destructive/[0.07] text-destructive',
-  high: 'border-[#C2410C]/25 bg-[#C2410C]/[0.07] text-[#C2410C]',
-  medium: 'border-[#B45309]/25 bg-[#B45309]/[0.07] text-[#B45309]',
-  low: 'border-line bg-glass-2 text-ink-2',
-  unknown: 'border-line bg-glass-2 text-ink-3',
-};
-
-/** Open alerts read as a warning, fixed ones as ready, dismissed ones as quiet. */
-const STATE_STATUS = { open: 'building', fixed: 'success', dismissed: 'queued' };
-
-function SeverityPill({ severity }) {
-  const key = SEVERITIES.includes(severity) ? severity : 'unknown';
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center rounded-full border px-2 py-[4px] text-[9.5px] font-semibold uppercase leading-none tracking-[0.13em]',
-        SEVERITY_CLASS[key]
-      )}
-    >
-      {key}
-    </span>
-  );
-}
 
 /** Read-only view of the connected repository's code scanning alerts. */
 export default function Security() {
@@ -91,6 +65,16 @@ export default function Security() {
     if (repo) load(repo);
   }, [repo, load]);
 
+  /** A fresh token is the fix for a refused scan read, so read the alerts again right away. */
+  const handleReconnected = useCallback(
+    (data) => {
+      setAccount(data);
+      setResult(null);
+      if (repo) load(repo);
+    },
+    [repo, load]
+  );
+
   if (checking) {
     return (
       <div className="flex min-h-[240px] items-center justify-center">
@@ -126,6 +110,8 @@ export default function Security() {
   const counts = result?.counts || {};
   const alerts = result?.alerts || [];
   const githubUrl = repo ? `https://github.com/${repo}/security/code-scanning` : '';
+  const scanState = result?.state || 'failed';
+  const needsToken = TOKEN_STATES.has(scanState);
 
   return (
     <div className="fade-up space-y-5">
@@ -133,7 +119,8 @@ export default function Security() {
         <div>
           <h1 className="page-title text-[26px] text-ink sm:text-[32px]">Security</h1>
           <p className="mt-1 text-[12.5px] text-ink-2">
-            Open code scanning alerts for @{account.login}, read from GitHub. Nothing here changes the repository.
+            Open code scanning alerts for @{account.login}, read from GitHub. Open a finding to see what it means and
+            how to fix it. Nothing here changes the repository.
           </p>
         </div>
         <button
@@ -181,12 +168,14 @@ export default function Security() {
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
         </div>
       ) : error ? (
-        <div className="rounded-2xl border border-line bg-card px-5 py-5">
+        <div className="space-y-4 rounded-2xl border border-line bg-card px-5 py-5">
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" strokeWidth={2} />
-            <div className="min-w-0">
-              <p className="text-[13px] font-semibold text-ink">Code scanning could not be read</p>
-              <p className="mt-1 text-[12px] leading-relaxed text-ink-2">{error}</p>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-ink-3">Scan problem</p>
+              <div className="mt-1.5">
+                <ScanStateGuide state={scanState} message={error} />
+              </div>
               {githubUrl ? (
                 <a
                   href={githubUrl}
@@ -199,6 +188,11 @@ export default function Security() {
               ) : null}
             </div>
           </div>
+          {needsToken ? (
+            <div className="max-w-md">
+              <GithubConnectCard onConnected={handleReconnected} title="Replace the GitHub token" />
+            </div>
+          ) : null}
         </div>
       ) : (
         <>
@@ -220,59 +214,7 @@ export default function Security() {
               </p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_1px_0_rgba(255,255,255,0.5)_inset]">
-              <div className="max-h-[68vh] overflow-auto">
-                <table className="w-full min-w-[680px] border-collapse text-left">
-                  <thead className="sticky top-0 z-10 backdrop-blur-xl">
-                    <tr className="bg-[hsl(var(--glass2))] text-[10.5px] uppercase tracking-[0.1em] text-ink-3">
-                      <th scope="col" className="px-4 py-3 font-medium">Rule</th>
-                      <th scope="col" className="px-4 py-3 font-medium">Severity</th>
-                      <th scope="col" className="px-4 py-3 font-medium">Location</th>
-                      <th scope="col" className="px-4 py-3 font-medium">State</th>
-                      <th scope="col" className="px-4 py-3">
-                        <span className="sr-only">Open on GitHub</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {alerts.map((alert) => (
-                      <tr key={alert.id ?? `${alert.rule}-${alert.path}-${alert.line}`} className="transition-colors hover:bg-muted">
-                        <td className="px-4 py-3">
-                          <p className="text-[12.5px] font-semibold text-ink">{alert.rule}</p>
-                          {alert.description && alert.description !== alert.rule ? (
-                            <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-3">{alert.description}</p>
-                          ) : null}
-                        </td>
-                        <td className="px-4 py-3">
-                          <SeverityPill severity={alert.severity} />
-                        </td>
-                        <td className="px-4 py-3">
-                          <p className="max-w-[260px] truncate font-mono text-[11.5px] text-ink-2" title={alert.path}>
-                            {alert.path || '—'}
-                            {alert.line ? `:${alert.line}` : ''}
-                          </p>
-                        </td>
-                        <td className="px-4 py-3">
-                          <StatusPill status={STATE_STATUS[alert.state] || 'queued'} label={alert.state} />
-                        </td>
-                        <td className="px-4 py-3 text-right">
-                          {alert.url ? (
-                            <a
-                              href={alert.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-primary"
-                            >
-                              GitHub <ExternalLink className="h-3 w-3" />
-                            </a>
-                          ) : null}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <AlertTable alerts={alerts} />
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-ink-3">

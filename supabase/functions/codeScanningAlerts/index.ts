@@ -14,6 +14,9 @@ const SEVERITIES = ['critical', 'high', 'medium', 'low'];
 const PER_PAGE = 100;
 /** A refresh inside this window reuses the last answer instead of calling GitHub again. */
 const CACHE_MS = 5 * 60 * 1000;
+/** The rule's help text is a full markdown article; one page of it is enough to explain a fix. */
+const MAX_HELP = 8000;
+const MAX_TAGS = 12;
 
 const cache = new Map<string, { at: number; payload: Record<string, unknown> }>();
 
@@ -33,16 +36,28 @@ function severityOf(alert: Record<string, any>) {
 }
 
 function trimAlert(alert: Record<string, any>) {
-  const location = alert?.most_recent_instance?.location || {};
+  const rule = alert?.rule || {};
+  const instance = alert?.most_recent_instance || {};
+  const location = instance.location || {};
   return {
     id: alert?.number ?? null,
-    rule: String(alert?.rule?.id || alert?.rule?.description || 'Rule'),
-    description: String(alert?.rule?.description || ''),
+    rule: String(rule.id || rule.description || 'Rule'),
+    name: String(rule.name || ''),
+    description: String(rule.description || ''),
+    // The rule's own help article says what the problem is and how to fix it.
+    help: String(rule.help || '').slice(0, MAX_HELP),
+    helpUri: String(rule.help_uri || ''),
+    tags: (Array.isArray(rule.tags) ? rule.tags : []).map((tag: unknown) => String(tag)).slice(0, MAX_TAGS),
+    // The message is the finding at this spot, e.g. "This path depends on a user-provided value."
+    message: String(instance.message?.text || ''),
     severity: severityOf(alert),
     path: String(location.path || ''),
     line: Number(location.start_line) || null,
+    endLine: Number(location.end_line) || null,
     state: String(alert?.state || 'open'),
     tool: String(alert?.tool?.name || ''),
+    commit: String(instance.commit_sha || '').slice(0, 7),
+    updatedAt: String(alert?.updated_at || ''),
     url: String(alert?.html_url || ''),
   };
 }

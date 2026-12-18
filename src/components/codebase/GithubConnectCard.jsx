@@ -3,9 +3,9 @@ import { Github, Loader2 } from 'lucide-react';
 import githubInvoke from '@/lib/githubRepos';
 import IconTile from '@/components/IconTile';
 
-const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=repo&description=MyApps%20Converter';
+const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=repo,security_events&description=MyApps%20Converter';
 
-export default function GithubConnectCard({ onConnected, disabled }) {
+export default function GithubConnectCard({ onConnected, disabled, title = 'Connect your GitHub' }) {
   const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -34,11 +34,12 @@ export default function GithubConnectCard({ onConnected, disabled }) {
           <Github />
         </IconTile>
         <div className="min-w-0">
-          <p className="text-[12px] font-bold">Connect your GitHub</p>
+          <p className="text-[12px] font-bold">{title}</p>
           <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
-            Create a token with the <span className="font-semibold">repo</span> scope (fine-grained tokens need
-            repository read access), then paste it here. It is kept private on your account and only the compiler uses
-            it to read your repositories.
+            Create a token with the <span className="font-semibold">repo</span> and{' '}
+            <span className="font-semibold">security_events</span> scopes (fine-grained tokens need repository read
+            access plus Code scanning alerts: read), then paste it here. It is kept private on your account and only the
+            compiler uses it to read your repositories and their scan alerts.
           </p>
         </div>
       </div>
