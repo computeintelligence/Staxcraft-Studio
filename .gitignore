@@ -2,6 +2,11 @@
 .env
 .env.*
 
+# Signing material and certificates never belong in git
+*.pem
+*.p12
+*.mobileprovision
+
 # Logs
 /logs
 *.log

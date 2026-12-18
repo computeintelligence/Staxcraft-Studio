@@ -3,6 +3,16 @@ import { getGithubConfig } from './githubConfig.ts';
 import { composeLogs } from './buildStages.ts';
 import { refreshProjectBuildState } from './projectBuildState.ts';
 
+/** Constant-time compare, so a wrong secret cannot be guessed one character at a time. */
+function sameSecret(provided: string, expected: string) {
+  if (provided.length !== expected.length) return false;
+  let diff = 0;
+  for (let index = 0; index < provided.length; index += 1) {
+    diff |= provided.charCodeAt(index) ^ expected.charCodeAt(index);
+  }
+  return diff === 0;
+}
+
 /** GitHub Actions is the caller, so the shared secret is the only check. */
 function authorize(req, body) {
   const { webhookSecret } = getGithubConfig();
@@ -13,7 +23,7 @@ function authorize(req, body) {
   const provided = String(
     body.secret || req.headers.get('x-webhook-secret') || url.searchParams.get('secret') || ''
   ).trim();
-  if (provided !== webhookSecret.trim()) {
+  if (!sameSecret(provided, webhookSecret.trim())) {
     return { ok: false, response: Response.json({ error: 'Invalid webhook secret.' }, { status: 401 }) };
   }
   return { ok: true };

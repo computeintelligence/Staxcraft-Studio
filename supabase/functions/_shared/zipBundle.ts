@@ -21,6 +21,17 @@ const PREPARE_FUNCTION = `          prepare_codebase() {
             if [ "\${RUNNER_OS:-Linux}" = "Windows" ]; then
               powershell -NoProfile -Command "Expand-Archive -LiteralPath '$(cygpath -w "$dl")' -DestinationPath '$(cygpath -w "$work")' -Force"
             else
+              # Reject an archive that would write outside the project folder (zip-slip)
+              # and one with an implausible number of entries, before it is extracted.
+              entries=$(unzip -Z1 "$dl")
+              if printf '%s\\n' "$entries" | grep -Eq '(^/|(^|/)\\.\\.(/|$))'; then
+                echo "::error::The archive contains a file path that points outside the project folder."
+                exit 1
+              fi
+              if [ "$(printf '%s\\n' "$entries" | wc -l)" -gt 200000 ]; then
+                echo "::error::The archive holds more than 200000 files."
+                exit 1
+              fi
               unzip -q "$dl" -d "$work"
             fi
 

@@ -12,6 +12,8 @@ verify_jwt = false
 verify_jwt = false
 [functions.bundleDiagnostics]
 verify_jwt = false
+[functions.codeScanningAlerts]
+verify_jwt = false
 [functions.desktopBuild]
 verify_jwt = false
 [functions."desktop-build-complete"]

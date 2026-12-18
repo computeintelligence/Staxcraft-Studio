@@ -17,14 +17,12 @@ const CACHE_LIMIT = 60;
 
 const cache = new Map();
 
+// One pass with a lookup: a chain of replaces would decode "&amp;lt;" twice
+// and turn escaped markup into real markup.
+const ENTITIES = { nbsp: ' ', amp: '&', quot: '"', '#039': "'", '#39': "'", lt: '<', gt: '>' };
+
 const decodeEntities = (value) =>
-  String(value ?? '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
+  String(value ?? '').replace(/&(nbsp|amp|quot|lt|gt|#0?39);/g, (match, name) => ENTITIES[name] ?? match);
 
 /** extmetadata values are HTML fragments; keep their readable text. */
 function meta(extmetadata, key) {

@@ -277,6 +277,26 @@ export function orderedScripts(files = {}) {
 }
 
 /**
+ * Drops the `<link>`/`<script>` tags that point at local files, which are
+ * inlined below and would otherwise 404 inside the preview. Repeats until
+ * nothing changes: one pass can leave a tag behind when a removed tag sits
+ * inside another one.
+ */
+function stripLocalAssetTags(input) {
+  const patterns = [
+    /<link\b[^>]*href=["'](?:\.\/)?[^"':]+\.css["'][^>]*>/gi,
+    /<script\b[^>]*src=["'](?:\.\/)?[^"':]+\.js["'][^>]*>\s*<\/script>/gi,
+  ];
+  let text = String(input);
+  let previous = '';
+  while (text !== previous) {
+    previous = text;
+    for (const pattern of patterns) text = text.replace(pattern, '');
+  }
+  return text;
+}
+
+/**
  * Turns the project files into one self-contained document.
  * `runtime: false` produces the clean export (no preview hooks, no inspector).
  */
@@ -298,9 +318,7 @@ export function assembleDocument(files = {}, options = {}) {
   }
 
   // Local files are inlined below, so their tags would only 404 inside srcdoc.
-  doc = doc
-    .replace(/<link\b[^>]*href=["'](?:\.\/)?[^"':]+\.css["'][^>]*>/gi, '')
-    .replace(/<script\b[^>]*src=["'](?:\.\/)?[^"':]+\.js["'][^>]*>\s*<\/script>/gi, '');
+  doc = stripLocalAssetTags(doc);
 
   const head = [];
   if (runtime) {

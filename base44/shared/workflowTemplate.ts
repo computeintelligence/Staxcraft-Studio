@@ -143,6 +143,10 @@ const VERSION_STEP_ANCHORS = [
 export const SIGNING_STEP = [
   '      - name: Keep the same signing key for updates',
   '        working-directory: wrapper',
+  '        env:',
+  // A branch name may hold shell metacharacters, so it reaches the script as
+  // data in an environment variable rather than interpolated into the command.
+  '          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}',
   '        run: |',
   '          mkdir -p "$HOME/.android" keystore',
   '          if [ ! -f keystore/debug.keystore ]; then',
@@ -151,7 +155,7 @@ export const SIGNING_STEP = [
   '              -dname "CN=Android Debug,O=Android,C=US"',
   '            git add -f keystore/debug.keystore',
   '            git -c user.name=myapps-bot -c user.email=builds@myapps.local commit -m "Store the app signing key so updates install over each other" >/dev/null || true',
-  '            git push origin "HEAD:${{ github.event.repository.default_branch }}" || echo "::warning::Could not store the signing key in the repository."',
+  '            git push origin "HEAD:$DEFAULT_BRANCH" || echo "::warning::Could not store the signing key in the repository."',
   '          fi',
   '          cp keystore/debug.keystore "$HOME/.android/debug.keystore"',
   '          echo "Signing key ready - updates install over the previous build."',

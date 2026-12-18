@@ -60,7 +60,8 @@ export function collectFolderFiles(fileList) {
     // The chosen folder itself becomes the archive root, so index.html and
     // package.json sit exactly where the runner looks for them.
     const path = parts.slice(1).join('/');
-    if (path) files.push({ path, file });
+    // A relative path never climbs out of the archive root (zip-slip guard).
+    if (path && !path.split('/').some((segment) => segment === '..')) files.push({ path, file });
   }
 
   return {

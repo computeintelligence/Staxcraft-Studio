@@ -12,13 +12,23 @@ const RUNNING = new Set(['queued', 'building']);
  * build that is compiling and point at this repository's release for that very
  * build id.
  */
+/** Constant-time compare, so a wrong secret cannot be guessed one character at a time. */
+function sameSecret(provided: string, expected: string) {
+  if (provided.length !== expected.length) return false;
+  let diff = 0;
+  for (let index = 0; index < provided.length; index += 1) {
+    diff |= provided.charCodeAt(index) ^ expected.charCodeAt(index);
+  }
+  return diff === 0;
+}
+
 function authorize(req, body, config) {
   const expected = String(config.webhookSecret || '').trim();
   const provided = String(
     body.secret || req.headers.get('x-webhook-secret') || new URL(req.url).searchParams.get('secret') || ''
   ).trim();
   if (!expected) return { ok: true, verified: false };
-  if (provided !== expected) {
+  if (!sameSecret(provided, expected)) {
     return { ok: false, response: Response.json({ error: 'Invalid webhook secret.' }, { status: 401 }) };
   }
   return { ok: true, verified: true };

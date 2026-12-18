@@ -1,0 +1,21 @@
+name: Dependency review
+
+# Reads the dependency diff of a pull request and fails it when a newly added
+# dependency carries a high severity advisory. Read-only: it needs no write
+# access, so it cannot comment or change the pull request.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Review the dependency changes
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high

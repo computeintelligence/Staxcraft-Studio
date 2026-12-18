@@ -45,7 +45,8 @@ export function createApp(config: AppConfig) {
 
   /** Bearer token: forwarded Authorization header, then the auth cookie (SSR or browser). */
   function getToken(): string {
-    const forwarded = /^Bearer\s+(.+)$/i.exec(readHeader(config.serverHeaders, 'authorization'))?.[1];
+    // A token starts with a non-space, so the whitespace cannot backtrack (ReDoS guard).
+    const forwarded = /^Bearer\s+(\S.*)$/i.exec(readHeader(config.serverHeaders, 'authorization'))?.[1];
     if (forwarded) return forwarded;
     const cookie = isBrowser ? document.cookie : readHeader(config.serverHeaders, 'cookie');
     return cookieValue(cookie, TOKEN_COOKIE);

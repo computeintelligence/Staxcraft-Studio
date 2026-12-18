@@ -11,6 +11,7 @@ import {
   HelpCircle,
   Globe,
   Blocks,
+  ShieldCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import AIBuilderIcon from '@/components/AIBuilderIcon';
@@ -35,6 +36,7 @@ const NAV_GROUPS = [
     label: 'Account',
     items: [
       { label: 'Plans', to: '/pricing', icon: CreditCard },
+      { label: 'Security', to: '/security', icon: ShieldCheck, ownerOnly: true },
       { label: 'Settings', to: '/settings', icon: Settings },
     ],
   },

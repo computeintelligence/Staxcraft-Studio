@@ -1,0 +1,29 @@
+name: Secret scan
+
+# Runs gitleaks over the pushed commits (and the commits a pull request adds) so
+# a credential cannot land on the default branch unnoticed. Read-only.
+#
+# A personal repository needs no licence. An organization-owned repository needs
+# a GITLEAKS_LICENSE secret (free for open source) or the action exits early.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          # Full history: the scan reads the commits, not just the working tree.
+          fetch-depth: 0
+
+      - name: Scan for committed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}

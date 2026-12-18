@@ -6,11 +6,13 @@
  * mailto, tel, an anchor or a protocol-relative URL) is left untouched.
  */
 const ABSOLUTE = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
+// A destination that runs code instead of opening an address is never stored.
+const UNSAFE_SCHEME = /^(?:javascript|data|vbscript):/i;
 
 export function normalizeHref(value) {
   const raw = String(value || '').trim();
   if (!raw) return '';
-  if (ABSOLUTE.test(raw)) return raw;
+  if (ABSOLUTE.test(raw)) return UNSAFE_SCHEME.test(raw) ? '' : raw;
   // A query or an anchor stays attached to the path it belongs to.
   const [, rawPath = '', suffix = ''] = raw.match(/^([^?#]*)([?#].*)?$/) || [];
   const path = rawPath

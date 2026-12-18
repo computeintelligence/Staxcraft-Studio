@@ -25,6 +25,7 @@ import Builds from '@/pages/Builds';
 import BuildDetail from '@/pages/BuildDetail';
 import Pricing from '@/pages/Pricing';
 import Settings from '@/pages/Settings';
+import Security from '@/pages/Security';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 
@@ -93,6 +94,14 @@ const AppRoutes = () => (
       <Route path="/builds/:id" element={<BuildDetail />} />
       <Route path="/pricing" element={<Pricing />} />
       <Route path="/settings" element={<Settings />} />
+      <Route
+        path="/security"
+        element={
+          <RequireBuilderAccess>
+            <Security />
+          </RequireBuilderAccess>
+        }
+      />
     </Route>
 
     <Route path="*" element={<PageNotFound />} />
